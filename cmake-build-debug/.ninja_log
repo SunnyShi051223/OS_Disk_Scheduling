@@ -1,0 +1,8 @@
+# ninja log v5
+3	142	7875765769773956	CMakeFiles/OS_Disk_Scheduling.dir/main.c.obj	9be8e371acbcf25c
+143	422	7875765772518723	OS_Disk_Scheduling.exe	1e84d31a368a0847
+26	245	7875784629458316	CMakeFiles/OS_Disk_Scheduling.dir/main.c.obj	9be8e371acbcf25c
+34	254	7875784629523831	CMakeFiles/OS_Disk_Scheduling.dir/disk.c.obj	72544d310b17416d
+254	521	7875784632075543	OS_Disk_Scheduling.exe	7787959a968628a7
+29	162	7875785074936811	CMakeFiles/OS_Disk_Scheduling.dir/main.c.obj	9be8e371acbcf25c
+163	376	7875785076983970	OS_Disk_Scheduling.exe	7787959a968628a7
