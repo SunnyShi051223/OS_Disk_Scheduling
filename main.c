@@ -15,6 +15,7 @@ void print_menu() {
 }
 
 int main() {
+    // 禁用输出缓冲，确保 print 立即显示（解决部分IDE控制台不显示提示词的问题）
     setvbuf(stdout, NULL, _IONBF, 0);
 
     int requests[MAX_REQUESTS];
@@ -26,7 +27,13 @@ int main() {
 
     while (1) {
         print_menu();
-        scanf("%d", &choice);
+        // 检查 scanf 返回值防止死循环（虽然作业中不强求，但更健壮）
+        if (scanf("%d", &choice) != 1) {
+            // 清除缓冲区中的非数字字符
+            while(getchar() != '\n');
+            printf("输入无效，请输入数字。\n");
+            continue;
+        }
 
         if (choice == 0) break;
 
@@ -41,10 +48,18 @@ int main() {
                 printf("\n请输入当前磁头位置: ");
                 scanf("%d", &start);
 
-                printf("请输入请求磁道的数量: ");
+                printf("请输入请求磁道的数量 (最大 %d): ", MAX_REQUESTS);
                 scanf("%d", &n);
 
-                if (n > MAX_REQUESTS) n = MAX_REQUESTS;
+                if (n > MAX_REQUESTS) {
+                    printf("[提示] 输入数量超过上限，已自动截断为 %d。\n", MAX_REQUESTS);
+                    n = MAX_REQUESTS;
+                }
+                if (n <= 0) {
+                    printf("[错误] 请求数量必须大于0。\n");
+                    has_input = 0;
+                    break;
+                }
 
                 printf("请输入 %d 个磁道号 (用空格分隔): ", n);
                 for (int i = 0; i < n; i++) {
